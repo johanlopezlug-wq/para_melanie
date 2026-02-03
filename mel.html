@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Para Melanie</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilo.css">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#ff6b81">
+</head>
+<body>
+  <div class="card" aria-live="polite">
+    <button class="theme-toggle" id="themeToggle" aria-label="Cambiar tema">☀️</button>
+    <header>
+      <div class="logo">M</div>
+      <div>
+        <h1>Para Melanie — Eres hermosa</h1>
+        <p class="lead">Un pequeño rincón lleno de palabras bonitas solo para ti.</p>
+      </div>
+    </header>
+
+    <div class="compliments" role="list">
+      <div class="compliment" role="listitem"><span class="emoji">🌟</span> Brillas con luz propia</div>
+      <div class="compliment" role="listitem"><span class="emoji">🌸</span> Tu sonrisa alegra el día</div>
+      <div class="compliment" role="listitem"><span class="emoji">✨</span> Eres única y especial</div>
+      <div class="compliment" role="listitem"><span class="emoji">💫</span> Tu bondad inspira</div>
+      <div class="compliment" role="listitem"><span class="emoji">🎶</span> Tu presencia es música</div>
+      <div class="compliment" role="listitem"><span class="emoji">🌈</span> Haces el mundo más bonito</div>
+      <div class="compliment" role="listitem"><span class="emoji">💎</span> Eres valiosa y hermosa</div>
+      <div class="compliment" role="listitem"><span class="emoji">🌺</span> Tu belleza es radiante</div>
+    </div>
+
+    <button class="btn-special" id="surpriseBtn">🎉 ¡Dale una sorpresa!</button>
+
+    <div class="section-title">📅 Nuestros momentos especiales</div>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-content">
+          <div class="timeline-date">Hace poco</div>
+          <div class="timeline-title">Llegaste a mi vida</div>
+          <div class="timeline-description">Y desde ese momento todo se volvió más bonito.</div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-content">
+          <div class="timeline-date">Cada día</div>
+          <div class="timeline-title">Tu sonrisa me ilumina</div>
+          <div class="timeline-description">No importa cuál sea el día, tu sonrisa lo hace especial.</div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-content">
+          <div class="timeline-date">Siempre</div>
+          <div class="timeline-title">Momentos como este</div>
+          <div class="timeline-description">Cuando puedo recordarte lo hermosa que eres.</div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-content">
+          <div class="timeline-date">Para siempre</div>
+          <div class="timeline-title">Mi persona favorita</div>
+          <div class="timeline-description">Y cada día lo confirmas un poco más.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-title">✨ Generador de halagos mágicos</div>
+    <button class="btn-generator" id="generatorBtn">🎲 Genera un halago único</button>
+    <div class="random-compliment-box" id="complimentBox">
+      Haz clic para descubrir tu halago especial ✨
+    </div>
+
+    <footer>
+      <div>Con cariño, alguien que te aprecia</div>
+      <div>&copy; Te amo</div>
+    </footer>
+  </div>
+
+  <script>
+    // Theme toggle
+    (function(){
+      const themeToggle = document.getElementById('themeToggle');
+      const isDarkMode = localStorage.getItem('darkMode') === 'true';
+      
+      if(isDarkMode){
+        document.body.classList.add('dark-mode');
+        themeToggle.textContent = '🌙';
+      }
+      
+      themeToggle.addEventListener('click', (e)=>{
+        e.stopPropagation();
+        document.body.classList.toggle('dark-mode');
+        const isDark = document.body.classList.contains('dark-mode');
+        localStorage.setItem('darkMode', isDark);
+        themeToggle.textContent = isDark ? '🌙' : '☀️';
+        themeToggle.style.animation = 'none';
+        setTimeout(()=>{
+          themeToggle.style.animation = 'logoBounce 400ms ease';
+        }, 10);
+      });
+    })();
+
+    // Hearts on cursor
+    (function(){
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const lightColors = ['#ff6b81','#ff9aa2','#ffd1dc','#ffb3c6','#ff8fa3'];
+      const darkColors = ['#a855f7','#7c3aed','#c084fc','#d8b4fe','#f0e7fe'];
+      
+      function getColors(){
+        return document.body.classList.contains('dark-mode') ? darkColors : lightColors;
+      }
+      
+      function createHeart(x,y){
+        const el = document.createElement('div');
+        el.className = 'heart';
+        el.style.left = x + 'px';
+        el.style.top = y + 'px';
+        const colors = getColors();
+        el.style.color = colors[Math.floor(Math.random()*colors.length)];
+        el.textContent = '❤';
+        el.style.fontSize = (12 + Math.random()*18) + 'px';
+        el.style.transform = 'translate(-50%,-50%) rotate(' + (Math.random()*60-30) + 'deg)';
+        document.body.appendChild(el);
+        el.addEventListener('animationend', ()=> el.remove());
+      }
+
+      function createSparkle(x, y) {
+        const sparkles = ['✨', '⭐', '💫', '🌟', '💖', '🎆'];
+        const el = document.createElement('div');
+        el.className = 'sparkle';
+        el.style.left = x + 'px';
+        el.style.top = y + 'px';
+        el.textContent = sparkles[Math.floor(Math.random() * sparkles.length)];
+        const angle = Math.random() * Math.PI * 2;
+        const distance = 80 + Math.random() * 120;
+        el.style.setProperty('--tx', Math.cos(angle) * distance + 'px');
+        el.style.setProperty('--ty', Math.sin(angle) * distance + 'px');
+        document.body.appendChild(el);
+        el.addEventListener('animationend', ()=> el.remove());
+      }
+
+      let last = 0;
+      let clickCount = 0;
+      window.addEventListener('mousemove', (e)=>{
+        const now = Date.now();
+        if (now - last > 60){ // throttle
+          createHeart(e.clientX, e.clientY);
+          last = now;
+        }
+      });
+      // On click, burst hearts and sparkles
+      window.addEventListener('click',(e)=>{
+        if(e.target.id === 'themeToggle' || e.target.id === 'surpriseBtn') return;
+        clickCount++;
+        for(let i=0;i<6;i++){
+          setTimeout(()=>createHeart(e.clientX + (Math.random()-0.5)*40, e.clientY + (Math.random()-0.5)*40), i*40);
+        }
+        for(let i=0;i<4;i++){
+          setTimeout(()=>createSparkle(e.clientX + (Math.random()-0.5)*60, e.clientY + (Math.random()-0.5)*60), i*60);
+        }
+        // Secret: 5 clicks activates rainbow mode
+        if(clickCount === 5){
+          activateSurprise();
+          clickCount = 0;
+        }
+      });
+      // Surprise button
+      document.getElementById('surpriseBtn').addEventListener('click', (e)=>{
+        e.stopPropagation();
+        for(let i=0;i<30;i++){
+          setTimeout(()=>{
+            createHeart(
+              e.target.getBoundingClientRect().left + Math.random()*100 - 50,
+              e.target.getBoundingClientRect().top + Math.random()*100 - 50
+            );
+            if(i % 2 === 0){
+              createSparkle(
+                e.target.getBoundingClientRect().left + Math.random()*120 - 60,
+                e.target.getBoundingClientRect().top + Math.random()*120 - 60
+              );
+            }
+          }, i*25);
+        }
+        // Pulse effect
+        const card = document.querySelector('.card');
+        card.style.animation = 'none';
+        setTimeout(()=>{
+          card.style.animation = 'cardSlideIn 400ms ease';
+        }, 10);
+      });
+
+      // Secret surprise activation
+      function activateSurprise(){
+        const card = document.querySelector('.card');
+        card.classList.add('surprise-mode');
+        // Big burst of celebration
+        for(let i=0; i<50; i++){
+          setTimeout(()=>{
+            const x = Math.random() * window.innerWidth;
+            const y = Math.random() * window.innerHeight;
+            createSparkle(x, y);
+            if(i % 3 === 0) createHeart(x, y);
+          }, i * 20);
+        }
+        // Show alert
+        setTimeout(()=>{
+          alert('🎉 ¡Sorpresa! Tu página es cada vez más bonita porque tú lo eres. ¡Eres increíble! 🌟');
+          card.classList.remove('surprise-mode');
+        }, 800);
+      }
+    })();
+
+    // Random compliment generator
+    (function(){
+      const compliments = [
+        "Tu energía es contagiosa y hermosa",
+        "Iluminas la sala cuando entras",
+        "Tu inteligencia es tan bella como tu apariencia",
+        "Tienes un corazón de oro",
+        "Tu risa es la música más bonita",
+        "Eres inspiración para los demás",
+        "Tu bondad no tiene límites",
+        "Eres más fuerte de lo que crees",
+        "Tu creatividad es increíble",
+        "Tienes un alma hermosa",
+        "Tu presencia trae paz y alegría",
+        "Eres una persona extraordinaria",
+        "Tu potencial es ilimitado",
+        "Mereces todo lo bueno del mundo",
+        "Eres especial de tantas formas",
+        "Tu generosidad es admirable",
+        "Tienes la capacidad de cambiar vidas",
+        "Eres auténtica y real",
+        "Tu belleza trasciende lo físico",
+        "Eres una bendición en la vida de otros",
+        "Tu determinación me inspira",
+        "Tienes un don especial para hacer feliz a otros",
+        "Eres digna de admiración",
+        "Tu compasión es tu mayor fortaleza",
+        "Brillas más cada día"
+      ];
+
+      const adjectives = ["increíblemente", "absolutamente", "verdaderamente", "realmente", "genuinamente"];
+      const qualities = ["especial", "hermosa", "valiosa", "talentosa", "única", "brillante", "asombrosa"];
+      const contexts = [
+        "en todos los sentidos",
+        "de formas que ni imaginas",
+        "más de lo que crees",
+        "cada día más",
+        "en cada momento",
+        "más allá de las palabras"
+      ];
+
+      function generateCustomCompliment(){
+        const adj = adjectives[Math.floor(Math.random() * adjectives.length)];
+        const qual = qualities[Math.floor(Math.random() * qualities.length)];
+        const ctx = contexts[Math.floor(Math.random() * contexts.length)];
+        return `Eres ${adj} ${qual} ${ctx} 💝`;
+      }
+
+      const generatorBtn = document.getElementById('generatorBtn');
+      const complimentBox = document.getElementById('complimentBox');
+      let lastCompliment = '';
+
+      generatorBtn.addEventListener('click', (e)=>{
+        e.stopPropagation();
+        const isRandom = Math.random() > 0.4;
+        let newCompliment = isRandom 
+          ? compliments[Math.floor(Math.random() * compliments.length)]
+          : generateCustomCompliment();
+
+        // Avoid repeating the same compliment
+        while(newCompliment === lastCompliment && compliments.length > 1){
+          newCompliment = compliments[Math.floor(Math.random() * compliments.length)];
+        }
+
+        lastCompliment = newCompliment;
+        complimentBox.textContent = newCompliment;
+        complimentBox.classList.remove('new-compliment');
+        
+        // Trigger animation
+        setTimeout(()=>{
+          complimentBox.classList.add('new-compliment');
+        }, 10);
+
+        // Create sparkles around it
+        const rect = complimentBox.getBoundingClientRect();
+        const centerX = rect.left + rect.width / 2;
+        const centerY = rect.top + rect.height / 2;
+        
+        for(let i = 0; i < 8; i++){
+          setTimeout(()=>{
+            createSparkle(
+              centerX + (Math.random() - 0.5) * 150,
+              centerY + (Math.random() - 0.5) * 100
+            );
+          }, i * 50);
+        }
+      });
+
+      // Helper function for sparkles (reuse from main function)
+      function createSparkle(x, y){
+        const sparkles = ['✨', '⭐', '💫', '🌟', '💖', '🎆'];
+        const el = document.createElement('div');
+        el.className = 'sparkle';
+        el.style.left = x + 'px';
+        el.style.top = y + 'px';
+        el.textContent = sparkles[Math.floor(Math.random() * sparkles.length)];
+        const angle = Math.random() * Math.PI * 2;
+        const distance = 80 + Math.random() * 120;
+        el.style.setProperty('--tx', Math.cos(angle) * distance + 'px');
+        el.style.setProperty('--ty', Math.sin(angle) * distance + 'px');
+        document.body.appendChild(el);
+        el.addEventListener('animationend', ()=> el.remove());
+      }
+    })();
+  </script>
+
+  <script>
+    // Register service worker for PWA
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function() {
+        navigator.serviceWorker.register('./sw.js').then(function(reg) {
+          console.log('Service worker registered.', reg);
+        }).catch(function(err) {
+          console.warn('Service worker registration failed:', err);
+        });
+      });
+    }
+  </script>
+
+</body>
+</html>

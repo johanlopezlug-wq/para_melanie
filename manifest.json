@@ -1,0 +1,55 @@
+{
+  "name": "Para Melanie",
+  "short_name": "Melanie",
+  "start_url": "./mel.html?source=pwa",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffecd2",
+  "theme_color": "#ff6b81",
+  "description": "Un pequeño rincón lleno de palabras bonitas para Melanie",
+  "icons": [
+    {
+      "src": "icons/icon-192.svg",
+      "type": "image/svg+xml",
+      "sizes": "192x192"
+    },
+    {
+      "src": "icons/icon-512.svg",
+      "type": "image/svg+xml",
+      "sizes": "512x512"
+    },
+    {
+      "src": "icons/icon-192.png",
+      "type": "image/png",
+      "sizes": "192x192"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "type": "image/png",
+      "sizes": "512x512"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Generar un halago",
+      "short_name": "Halago",
+      "description": "Abre el generador de halagos",
+      "url": "./mel.html#generator",
+      "icons": [{ "src": "icons/icon-192.svg", "sizes": "192x192" }]
+    },
+    {
+      "name": "Ver momentos",
+      "short_name": "Momentos",
+      "description": "Ir al timeline con nuestros recuerdos",
+      "url": "./mel.html#timeline",
+      "icons": [{ "src": "icons/icon-192.svg", "sizes": "192x192" }]
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "icons/icon-512.svg",
+      "type": "image/svg+xml",
+      "sizes": "512x512"
+    }
+  ]
+}
